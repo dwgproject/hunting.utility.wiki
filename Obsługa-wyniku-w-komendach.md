@@ -1,38 +1,43 @@
+Struktura odpowiedź
+Wynik połączenia - ConnectorResult
+* Odpowiedź serwera - Response
+  * Ładunek - Payload
+
 public class ConnectorResult<TResult>  where TResult : new()
-    {
-        public bool IsSuccess { get; private set; }
-        public string Message { get; private set; }
-        public TResult Result { get; private set;}
-
-        public ConnectorResult(TResult result)
-        {
-            IsSuccess = true;
-            Result = result;
-        }
-
-        public ConnectorResult(string message)
-        {
-            Init();
-            Message = message;
-        }
-        public ConnectorResult()
-        {
-            Init();
-        }
-
-        private void Init(){
-            IsSuccess = false;
-            Result = new TResult();
-        }        
-    }
-	
- public class Response<TData>
 {
-	public bool IsSuccess { get; set; }
-	public string PayloadType { get; set; }
-	public TData Payload { get; set; }
-	public string Code { get; set; }
+    public bool IsSuccess { get; private set; }
+    public string Message { get; private set; }
+    public TResult Result { get; private set;}
+
+    public ConnectorResult(TResult result)
+    {
+         IsSuccess = true;
+         Result = result;
+    }
+
+    public ConnectorResult(string message)
+    {
+        Init();
+        Message = message;
+    }
+    public ConnectorResult()
+    {
+       Init();
+    }
+
+    private void Init(){
+        IsSuccess = false;
+        Result = new TResult();
+    }        
 }
+	
+    public class Response<TData>
+    {
+        public bool IsSuccess { get; set; }
+        public string PayloadType { get; set; }
+        public TData Payload { get; set; }
+        public string Code { get; set; }
+    }
 	
 używane są 2 konstruktory 
 string - failure
