@@ -62,3 +62,6 @@ if (connectorResult.IsSuccess)//powiodło połączenie przez connectora
 }
 
 zwracamy bład
+
+Trash
+string ss = rows[1].GetType().GetProperty("Column2").GetValue(rows[1]) as string;
